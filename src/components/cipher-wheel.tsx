@@ -1,7 +1,6 @@
 "use client";
 
-import { useState, useRef, useEffect, FC, PointerEvent } from 'react';
-import { LaughingManLogo } from '@/components/icons/laughing-man-logo';
+import { useState, useRef, PointerEvent, FC } from 'react';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Lock, Unlock } from 'lucide-react';
@@ -130,13 +129,7 @@ const CipherWheel: FC<CipherWheelProps> = ({ onSuccess }) => {
               >
                 <circle r="120" stroke="hsl(var(--border))" strokeWidth="1" fill="hsl(var(--card))" />
                 <g>{renderCharacters(ALPHABET, 110, true)}</g>
-                 {/* Center Logo */}
-                 <g transform={`rotate(${-rotation})`}>
-                    <LaughingManLogo className={cn(
-                      "h-32 w-32 transition-all text-primary",
-                      status === 'success' && 'animate-logo-pulse text-accent'
-                    )} x="-64" y="-55" />
-                 </g>
+                <circle r="80" fill="hsl(var(--background))" stroke="hsl(var(--border))" strokeWidth="1" />
               </g>
             </svg>
           </div>
