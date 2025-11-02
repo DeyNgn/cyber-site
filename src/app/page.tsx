@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from 'react';
-import CipherChallenge from '@/components/cipher-challenge';
+import CipherWheel from '@/components/cipher-wheel';
 import HomePage from '@/components/home-page';
 
 export default function Page() {
@@ -10,19 +10,14 @@ export default function Page() {
 
   const handleSuccess = () => {
     setIsFadingOut(true);
-    // Timeout should match animation duration in tailwind.config.ts
     setTimeout(() => {
       setIsUnlocked(true);
-    }, 500); 
+    }, 1000); // Increased timeout for a smoother fade
   };
 
-  if (isUnlocked) {
-    return <HomePage />;
-  }
-
   return (
-    <main className={isFadingOut ? 'animate-fade-out' : 'animate-fade-in'}>
-      <CipherChallenge onSuccess={handleSuccess} />
+    <main className={`min-h-screen bg-background transition-opacity duration-1000 ${isFadingOut ? 'opacity-0' : 'opacity-100'}`}>
+      {isUnlocked ? <HomePage /> : <CipherWheel onSuccess={handleSuccess} />}
     </main>
   );
 }
