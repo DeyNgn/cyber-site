@@ -1,4 +1,4 @@
-"use client";
+'use client';
 
 import { useState, useRef, PointerEvent, FC } from 'react';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
@@ -12,7 +12,7 @@ interface CipherWheelProps {
   onSuccess: () => void;
 }
 
-const SECRET_PHRASE = "I thought what I'd do was, I'd pretend I was one of those deaf-mutes";
+const SECRET_PHRASE = "Welcome to Dey Engineering.\nDeveloping Secure Digital Foundations";
 const CORRECT_SHIFT = 7;
 const ENCRYPTED_PHRASE = encrypt(SECRET_PHRASE, CORRECT_SHIFT);
 
@@ -67,7 +67,7 @@ const CipherWheel: FC<CipherWheelProps> = ({ onSuccess }) => {
         description: "Decrypting and loading system...",
         className: "bg-primary text-primary-foreground border-primary"
       });
-      setTimeout(onSuccess, 2000);
+      onSuccess()
     } else {
       setStatus('error');
       toast({
@@ -132,11 +132,12 @@ const CipherWheel: FC<CipherWheelProps> = ({ onSuccess }) => {
                 <circle r="120" stroke="hsl(var(--border))" strokeWidth="1" fill="hsl(var(--card))" />
                 <g>{renderCharacters(ALPHABET, 110, true)}</g>
                 <circle r="80" fill="hsl(var(--background))" stroke="hsl(var(--border))" strokeWidth="1" />
+                <image href="/images/LaughingManPortfolio.png" width="215" height="215" x="-107.5" y="-107.5" />
               </g>
             </svg>
           </div>
           <div className="rounded-md border bg-muted p-4 font-code text-sm text-muted-foreground break-words min-h-[6rem]">
-            <p>{decryptedPhrase}</p>
+            {decryptedPhrase.split('\n').map((line, i) => <p key={i}>{line}</p>)}
           </div>
           <Button onClick={handleSubmit} className="w-full" disabled={status === 'success'}>
             {status === 'success' ? <Unlock /> : <Lock />}
