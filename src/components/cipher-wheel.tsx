@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Lock, Unlock } from 'lucide-react';
 import { useToast } from "@/hooks/use-toast";
 import { cn } from '@/lib/utils';
-import { encrypt } from '@/lib/cipher';
+import { encrypt, decrypt } from '@/lib/cipher';
 
 interface CipherWheelProps {
   onSuccess: () => void;
@@ -27,6 +27,8 @@ const CipherWheel: FC<CipherWheelProps> = ({ onSuccess }) => {
 
   const currentShift = Math.round(rotation / (360 / 26)) % 26;
   const displayShift = (currentShift + 26) % 26;
+  const decryptedPhrase = decrypt(ENCRYPTED_PHRASE, (26 - displayShift) % 26);
+
 
   const handlePointerDown = (e: PointerEvent<SVGGElement>) => {
     if (status === 'success') return;
@@ -133,8 +135,8 @@ const CipherWheel: FC<CipherWheelProps> = ({ onSuccess }) => {
               </g>
             </svg>
           </div>
-          <div className="rounded-md border bg-muted p-4 font-code text-sm text-muted-foreground break-words">
-            <p>{ENCRYPTED_PHRASE}</p>
+          <div className="rounded-md border bg-muted p-4 font-code text-sm text-muted-foreground break-words min-h-[6rem]">
+            <p>{decryptedPhrase}</p>
           </div>
           <Button onClick={handleSubmit} className="w-full" disabled={status === 'success'}>
             {status === 'success' ? <Unlock /> : <Lock />}
