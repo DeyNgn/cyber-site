@@ -13,7 +13,7 @@ export default function HomePage() {
         <nav className="hidden flex-col gap-6 text-lg font-medium md:flex md:flex-row md:items-center md:gap-5 md:text-sm lg:gap-6">
           <a href="#" className="flex items-center gap-2 text-lg font-semibold md:text-base text-primary">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="m9 12 2 2 4-4"/></svg>
-            <span className="">DeyNgn</span>
+            <span className="">Dey Engineering</span>
           </a>
           <a href="#" className="font-bold text-foreground transition-colors hover:text-primary">
             Dashboard
@@ -91,7 +91,7 @@ export default function HomePage() {
         </div>
          <Card className="mt-4">
           <CardHeader>
-            <CardTitle>Welcome to DeyNgn</CardTitle>
+            <CardTitle>Welcome to Dey Engineering</CardTitle>
             <CardDescription>
               Access granted. The system is at your disposal.
             </CardDescription>

@@ -4,7 +4,7 @@ import './globals.css';
 
 export const metadata: Metadata = {
   title: 'Dey Engineering',
-  description: 'A Caesar cipher challenge inspired by the Laughing Man.',
+  description: 'Developing Secure Digital Foundations',
 };
 
 export default function RootLayout({
