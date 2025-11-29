@@ -93,7 +93,7 @@ export default function HomePage() {
           <CardHeader>
             <CardTitle>Welcome to Dey Engineering</CardTitle>
             <CardDescription>
-              Access granted. The system is at your disposal.
+              Available for security analyst / consulting roles.
             </CardDescription>
           </CardHeader>
           <CardContent>
