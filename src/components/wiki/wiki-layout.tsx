@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { ModeToggle } from "@/components/mode-toggle";
 import { Shield } from "lucide-react";
 
-export function WikiLayout({ children }: { children: ReactNode }) {
+export function WikiLayout({ children, activeSlug }: { children: ReactNode, activeSlug?: string }) {
     const writeupsDir = path.join(process.cwd(), "src", "writeups");
     const filenames = fs.readdirSync(writeupsDir);
 
@@ -39,24 +39,27 @@ export function WikiLayout({ children }: { children: ReactNode }) {
                 </div>
             </header>
             <div className="grid grid-cols-[240px_1fr] gap-8 p-8">
-                <aside className="flex flex-col gap-4">
-                    <h2 className="text-lg font-semibold">Research Hub</h2>
+                <aside className="flex flex-col gap-4 text-sidebar-foreground">
+                    <h2 className="text-lg font-semibold text-foreground">Research Hub</h2>
                     <nav className="flex flex-col gap-2">
                         {filenames.map((filename) => {
                             const slug = filename.replace(/\.md$/, "");
                             const title = slug.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+                            const isActive = slug === activeSlug;
                             return (
-                                <Link key={slug} href={`/research/${slug}`} className="text-muted-foreground hover:text-foreground">
+                                <Link 
+                                    key={slug} 
+                                    href={`/research/${slug}`} 
+                                    className={`${isActive ? 'text-sidebar-primary-foreground bg-sidebar-primary' : 'hover:text-foreground'} rounded-md p-2`}
+                                >
                                     {title}
                                 </Link>
                             );
                         })}
                     </nav>
                 </aside>
-                <main>
-                    <div className="prose dark:prose-invert">
-                        {children}
-                    </div>
+                <main className="prose dark:prose-invert">
+                    {children}
                 </main>
             </div>
             <footer className="border-t py-12 bg-muted/20">

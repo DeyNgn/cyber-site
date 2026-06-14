@@ -11,7 +11,7 @@ export default function WriteupPage({ params }: { params: { slug: string } }) {
 
     if (!fs.existsSync(filePath)) {
         return (
-            <WikiLayout>
+            <WikiLayout activeSlug={slug}>
                 <p>Writeup not found.</p>
             </WikiLayout>
         );
@@ -20,8 +20,8 @@ export default function WriteupPage({ params }: { params: { slug: string } }) {
     const content = fs.readFileSync(filePath, "utf8");
 
     return (
-        <WikiLayout>
-            <article className="prose">
+        <WikiLayout activeSlug={slug}>
+            <article>
                 <ReactMarkdown>{content}</ReactMarkdown>
             </article>
         </WikiLayout>
