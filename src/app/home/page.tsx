@@ -17,22 +17,20 @@ export default function HomePage() {
             </div>
             <div className="flex flex-col leading-tight">
               <span className="text-xl font-bold tracking-tight">Dey Engineering</span>
-              <span className="text-[10px] font-medium uppercase tracking-widest text-muted-foreground">Defense Systems Architecture</span>
             </div>
           </Link>
           
           <nav className="hidden md:flex items-center gap-8 text-sm font-medium">
             <Link href="#services" className="hover:text-primary transition-colors">Services</Link>
-            <Link href="#compliance" className="hover:text-primary transition-colors">CMMC Enclaves</Link>
-            <Link href="#ai-secops" className="hover:text-primary transition-colors">AI SecOps</Link>
-            <Link href="/writeups" className="hover:text-primary transition-colors text-muted-foreground underline-offset-4 hover:underline">Research Hub</Link>
+            <Link href="/research" className="hover:text-primary transition-colors text-muted-foreground underline-offset-4 hover:underline">Research Hub</Link>
+            <Link href="#contact" className="hover:text-primary transition-colors">Contact Us</Link>
           </nav>
 
           <div className="flex items-center gap-4">
-            <ModeToggle />
             <Button className="hidden sm:flex font-semibold shadow-lg shadow-primary/20">
               Assess Your CMMC Score
             </Button>
+            <ModeToggle />
           </div>
         </div>
       </header>
@@ -57,7 +55,7 @@ export default function HomePage() {
                   Secure Your Enclave <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
                 <Button variant="outline" size="lg" className="h-12 px-8 text-base font-semibold" asChild>
-                  <Link href="/writeups">Review Our Stack</Link>
+                  <Link href="/research">Review Our Stack</Link>
                 </Button>
               </div>
             </div>
@@ -152,7 +150,7 @@ export default function HomePage() {
         </section>
 
         {/* 6. The Call to Action (CTA) Banner */}
-        <section className="py-24 bg-primary text-primary-foreground relative overflow-hidden">
+        <section id="contact" className="py-24 bg-primary text-primary-foreground relative overflow-hidden">
           <div className="container mx-auto px-4 md:px-6 relative z-10">
             <div className="max-w-[900px]">
               <h2 className="text-3xl md:text-5xl font-bold tracking-tighter mb-6">
@@ -188,8 +186,8 @@ export default function HomePage() {
             <div>
               <h4 className="font-bold mb-4 uppercase text-xs tracking-widest">Resources</h4>
               <nav className="flex flex-col gap-2 text-sm text-muted-foreground">
-                <Link href="/writeups" className="hover:text-primary">Research Hub (Wiki)</Link>
-                <Link href="/writeups/siem-deployment" className="hover:text-primary">SIEM Tech Demo</Link>
+                <Link href="/research" className="hover:text-primary">Research Hub (Wiki)</Link>
+                <Link href="/research/siem-deployment" className="hover:text-primary">SIEM Tech Demo</Link>
                 <Link href="#" className="hover:text-primary">Security Advisories</Link>
               </nav>
             </div>
