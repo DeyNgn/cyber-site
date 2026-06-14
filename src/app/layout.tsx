@@ -7,6 +7,12 @@ import './globals.css';
 export const metadata: Metadata = {
   title: 'Dey Engineering | Operational Defense Architecture',
   description: 'Operational Cybersecurity for DoD Contractors. Audit-Ready CMMC Compliance and Zero-Trust Infrastructure.',
+  icons: {
+    icon: {
+      url: "/shield-favicon.svg",
+      type: "image/svg+xml",
+    },
+  },
 };
 
 export default function RootLayout({
